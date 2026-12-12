@@ -50,7 +50,7 @@ def fetch(url, tries=3):
 
 def table_rows(page, table_id="tablefix1"):
     """Return the data rows (lists of cell text) of a JMA table."""
-    m = re.search(r'<table[^>]*id="%s"[^>]*>(.*?)</table>' % table_id, page, re.S)
+    m = re.search(r'<table[^>]*id=["\']%s["\'][^>]*>(.*?)</table>' % table_id, page, re.S)
     if not m:
         raise RuntimeError("JMA table not found - page layout may have changed")
     rows = []
