@@ -2,7 +2,7 @@ name: Update snow tracker
 
 on:
   schedule:
-    - cron: "47 0 * * *"   # 09:47 Japan time every day
+    - cron: "47 19 * * *"  # 04:47 Japan time every day, so it is live by 5 am
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:
     branches: [main]
