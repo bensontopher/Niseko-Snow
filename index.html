@@ -28,6 +28,7 @@ h1,h2,.big{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600
 .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:20px}
 h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
 .sub{color:var(--mute);margin:6px 0 0}
+.elev{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--blue);background:var(--panel);border-radius:0 8px 8px 0;font-size:15px;max-width:72ch}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi span{display:block;color:var(--mute);font-size:14px}
@@ -39,6 +40,7 @@ h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
     <div>
       <h1>Niseko snow tracker, 2026–27</h1>
       <p class="sub">Daily snow and weather in the Niseko area from the Japan Meteorological Agency stations in Kutchan (176 m) and Makkari (440 m). Updated every morning. <span id="asof"></span></p>
+      <p class="elev"><b>Valley readings:</b> these stations sit at 176 m and 440 m. Snowfall totals are much higher at higher elevations on the mountain.</p>
     </div>
   </div>
   <div class="kpis">
