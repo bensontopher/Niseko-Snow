@@ -12,7 +12,9 @@
    COLOUR and TYPE: snow white, glacier blue, slate, one red alert; Barlow Semi Condensed + Barlow
    LAYOUT: headline figures row, then three stacked charts sharing one date axis */
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500&display=swap');
-:root{color-scheme:light dark;--bg:light-dark(#f7fafc,#0c1218);--panel:light-dark(#ffffff,#121b24);--ink:light-dark(#14202b,#e8eef3);--mute:light-dark(#5b6b78,#94a3b0);--line:light-dark(#dfe6ec,#24313d);--grid:light-dark(#edf1f4,#1b2630);--blue:light-dark(#1f6fd1,#5aa2f0);--teal:light-dark(#0f9a8a,#3cc8b4);--orange:light-dark(#e0662a,#f08a52);--violet:light-dark(#6a4ce2,#9c8af0);--gold:light-dark(#c98a00,#e6b23c);--pink:light-dark(#c2417a,#ee7fac);--red:light-dark(#d32f2f,#ff6b6b);--slate:light-dark(#6b7c8c,#9aaabb)}
+:root{color-scheme:light dark;--bg:#f7fafc;--panel:#ffffff;--ink:#14202b;--mute:#5b6b78;--line:#dfe6ec;--grid:#edf1f4;--blue:#1f6fd1;--teal:#0f9a8a;--orange:#e0662a;--violet:#6a4ce2;--gold:#c98a00;--pink:#c2417a;--red:#d32f2f;--slate:#6b7c8c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1218;--panel:#121b24;--ink:#e8eef3;--mute:#94a3b0;--line:#24313d;--grid:#1b2630;--blue:#5aa2f0;--teal:#3cc8b4;--orange:#f08a52;--violet:#9c8af0;--gold:#e6b23c;--pink:#ee7fac;--red:#ff6b6b;--slate:#9aaabb}}
+:root[data-theme=dark]{--bg:#0c1218;--panel:#121b24;--ink:#e8eef3;--mute:#94a3b0;--line:#24313d;--grid:#1b2630;--blue:#5aa2f0;--teal:#3cc8b4;--orange:#f08a52;--violet:#9c8af0;--gold:#e6b23c;--pink:#ee7fac;--red:#ff6b6b;--slate:#9aaabb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -67,7 +69,7 @@ h2{font-size:22px;margin-bottom:6px}
     <h2>Kutchan: snow and precipitation</h2>
     <div class="leg">
       <span><i class="sw" style="background:var(--teal)"></i>New snow, 176 m (cm)</span>
-      <span><i class="sw" style="background:color-mix(in srgb,var(--slate) 30%,transparent);border-top:2px solid var(--slate)"></i>Snow depth (cm)</span>
+      <span><i class="sw" style="background:var(--slate);opacity:.45;border-top:2px solid var(--slate)"></i>Snow depth (cm)</span>
       <span><i class="ln" style="border-top-style:dotted;border-color:var(--orange)"></i>Precipitation (mm, right axis)</span>
     </div>
     <div class="fig" id="f-snow" style="min-height:300px"></div>
@@ -78,7 +80,7 @@ h2{font-size:22px;margin-bottom:6px}
     <h2>Kutchan: temperature and freezing level</h2>
     <div class="leg">
       <span><i class="ln" style="border-color:var(--violet)"></i>Kutchan daily average (°C)</span>
-      <span><i class="sw" style="background:color-mix(in srgb,var(--violet) 22%,transparent)"></i>Kutchan low to high</span>
+      <span><i class="sw" style="background:var(--violet);opacity:.3"></i>Kutchan low to high</span>
       <span><i class="ln" style="border-width:3px;border-color:var(--blue)"></i>Estimated freezing level (m, right axis)</span>
     </div>
     <div class="fig" id="f-temp" style="min-height:240px"></div>
@@ -100,7 +102,7 @@ h2{font-size:22px;margin-bottom:6px}
     <div class="leg">
       <span><i class="sw" style="background:var(--red)"></i>Precipitation (mm)</span>
       <span><i class="ln" style="border-top-style:dashed;border-color:var(--pink)"></i>Daily average temperature (°C, right axis)</span>
-      <span><i class="sw" style="background:color-mix(in srgb,var(--pink) 22%,transparent)"></i>Low to high</span>
+      <span><i class="sw" style="background:var(--pink);opacity:.3"></i>Low to high</span>
     </div>
     <div class="fig" id="f-mk" style="min-height:240px"></div>
     <p class="note">Makkari doesn't measure snow.</p>
