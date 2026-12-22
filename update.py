@@ -2,7 +2,8 @@
 
 Adds the latest complete days to data.json from the Japan Meteorological Agency:
   - Kutchan (JMA station 47433): daily values + hourly wind for direction
-  - Makkari (JMA AMeDAS 1072): daily values
+  - Kimobetsu (JMA AMeDAS 喜茂別, 0060 / 16286, 263 m): daily values incl. snow
+    (stored in the mk_* columns, which hold the second station)
 
 Run by .github/workflows/update.yml every morning (Japan time).
 Safety: before writing, it re-reads days that are already in data.json and
@@ -27,11 +28,11 @@ D16 = ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", 
 
 KUTCHAN_DAILY = "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=16&block_no=47433&year={y}&month={m}&day=&view="
 KUTCHAN_HOURLY = "https://www.data.jma.go.jp/stats/etrn/view/hourly_s1.php?prec_no=16&block_no=47433&year={y}&month={m}&day={d}&view="
-MAKKARI_DAILY = "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php?prec_no=16&block_no=1072&year={y}&month={m}&day=&view="
+MAKKARI_DAILY = "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php?prec_no=16&block_no=0060&year={y}&month={m}&day=&view="  # Kimobetsu
 
 # Column positions in JMA tables (0 = the day / hour column).
 KD = dict(prcp=3, tavg=6, tmax=7, tmin=8, wind=11, gust=14, snow=17, depth=18)   # daily_s1
-MD = dict(prcp=1, tavg=4, tmax=5, tmin=6, wind=9, gust=12, wdir=14)    # daily_a1
+MD = dict(prcp=1, tavg=4, tmax=5, tmin=6, wind=9, gust=12, wdir=14, snow=16, depth=17)  # daily_a1 (Kimobetsu)
 KH = dict(speed=8, wdir=9)                                              # hourly_s1
 
 
@@ -110,7 +111,7 @@ def makkari_daily(y, m):
     out = {}
     for c in table_rows(fetch(MAKKARI_DAILY.format(y=y, m=m))):
         d = dt.date(y, m, int(c[0])).isoformat()
-        if len(c) <= MD["wdir"]:
+        if len(c) <= MD["depth"]:
             continue
         w, g = num(c[MD["wind"]]), num(c[MD["gust"]])
         out[d] = dict(
@@ -119,6 +120,8 @@ def makkari_daily(y, m):
             mk_wind_kmh=r1(w * 3.6) if w is not None else None,
             mk_gust_kmh=r1(g * 3.6) if g is not None else None,
             mk_wdir_deg=direction(c[MD["wdir"]]),
+            mk_snow_cm=num(c[MD["snow"]], True),
+            mk_depth_cm=num(c[MD["depth"]], True),
         )
     return out
 
@@ -182,7 +185,7 @@ def main():
                 if not close(old.get(f), new.get(f)):
                     sys.exit(f"STOP: {k} {f} parsed {new.get(f)} but stored {old.get(f)} - JMA layout may have changed")
         if k in by_date and k in md:
-            for f in ("mk_prcp_mm", "mk_tavg_c"):
+            for f in ("mk_prcp_mm", "mk_tavg_c", "mk_depth_cm"):
                 if not close(by_date[k].get(f), md[k].get(f)):
                     sys.exit(f"STOP: {k} {f} parsed {md[k].get(f)} but stored {by_date[k].get(f)} - JMA layout may have changed")
 
