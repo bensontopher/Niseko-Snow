@@ -176,20 +176,30 @@ def main():
         kd.update(kutchan_daily(y, m))
         md.update(makkari_daily(y, m))
 
-    # Safety check: parsed values for stored days must match what we have.
+    # Safety check: parsed values for stored days should match what we have. JMA sometimes revises a value after
+    # first publishing it (e.g. precipitation 0.5 -> 1.0 mm), so one or two differences are taken as revisions and
+    # stored; more than that across the re-checked days means the page layout has probably changed, so stop.
+    mismatches = []
     for d in days:
         k = d.isoformat()
         if k in by_date and k in kd:
-            old, new = by_date[k], kd[k]
             for f in ("kutchan_prcp_mm", "tavg_c", "tmin_c", "kutchan_depth_cm"):
-                if not close(old.get(f), new.get(f)):
-                    sys.exit(f"STOP: {k} {f} parsed {new.get(f)} but stored {old.get(f)} - JMA layout may have changed")
+                if not close(by_date[k].get(f), kd[k].get(f)):
+                    mismatches.append((k, f, by_date[k].get(f), kd[k].get(f)))
         if k in by_date and k in md:
             for f in ("mk_prcp_mm", "mk_tavg_c", "mk_depth_cm"):
                 if not close(by_date[k].get(f), md[k].get(f)):
-                    sys.exit(f"STOP: {k} {f} parsed {md[k].get(f)} but stored {by_date[k].get(f)} - JMA layout may have changed")
+                    mismatches.append((k, f, by_date[k].get(f), md[k].get(f)))
+    if len(mismatches) > 2:
+        sys.exit("STOP: " + "; ".join(f"{k} {f} parsed {n} but stored {o}" for k, f, o, n in mismatches)
+                 + " - JMA layout may have changed")
+    revised = []
+    for k, f, o, n in mismatches:
+        by_date[k][f] = float(n)
+        revised.append(k)
+        print(f"{k}: JMA revised {f} from {o} to {n} - stored the revised value")
 
-    changed = []
+    changed = list(dict.fromkeys(revised))
     for d in days:
         k = d.isoformat()
         kk, mm = kd.get(k), md.get(k)
@@ -216,7 +226,7 @@ def main():
         for c, v in new.items():
             if c in row and row[c] is None and v is not None:  # only fill blanks
                 row[c] = float(v)
-        if row != before:
+        if row != before and k not in changed:
             changed.append(k)
 
     if not changed:
